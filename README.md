@@ -1,8 +1,35 @@
 # Kroppen och sinnena med Kotten
 
-A Skolappar app for förskolan (children aged 3–5): the body, health and the five senses, with Kotten
-as the guide. Plain HTML, CSS and JavaScript, no build step, no packages, no server. Built from
-Skolappar's "grund" starter (`app.js` is its engine, extended for three games).
+Peka på kroppsdelar, välj vilket sinne du använder och visa vad kroppen behöver – Kotten läser upp allt, inget behöver läsas. För 3–5 år.
+
+![Kroppen och sinnena med Kotten](https://www.skolappar.org/images/541742fecb7380e06a1f2d56ff1dbd24.png)
+
+**Spela:** https://sinnena.skolappar.org · **På Skolappar:** [skolappar.org/app/sinnena](https://www.skolappar.org/app/sinnena) · öppen källkod (MIT)
+
+## Om appen
+
+Tre korta lekar om kroppen och sinnena för förskolebarn, med Kotten som guide. I Var är …? trycker barnet på huvudet, magen, knät eller tårna på ett barn – barnen har olika hudfärg och hår – och får sedan göra en rörelse med sin egen kropp: Klappa på dina knän! I Sinnena väljer barnet öga, öra, näsa, tunga eller hand till en bild, till exempel en regnbåge, en ringande klocka eller en glass. I Vad behöver kroppen? hjälper barnet ett trött, hungrigt eller törstigt barn med sömn, mat, vatten, rörelse eller handtvätt. Allt läses upp, och fel kostar ingenting.
+
+## Läroplanen
+
+Kroppen och sinnena med Kotten är gjord för förskolan och utgår från förskolans läroplan, Lpfö 18.
+
+- motorik, koordinationsförmåga och kroppsuppfattning, och förståelse för hur viktigt det är att värna
+  om sin hälsa och sitt välbefinnande – body parts, movements, what the body needs;
+- förmåga att urskilja, utforska och samtala om naturvetenskap – the five senses;
+- ett nyanserat talspråk, ordförråd och begrepp – the words for body parts and senses.
+
+## Om Skolappar
+
+Kroppen och sinnena med Kotten är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lpfö 18 för förskolan, Lgr22 för grundskolan), är gratis att använda och är öppen källkod. Kroppen och sinnena med Kotten körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## The games (five tasks each, then Kotten cheers and asks "en gång till?")
 
@@ -22,13 +49,6 @@ gets a gentle spoken hint ("Nästan! Titta en gång till."), the target wiggles 
 after two tries Kotten shows the answer (a pulsing ring) and the child taps it. No timer, no score
 to lose. Level 2 comes after a round with at most one miss, level 1 again after a hard round.
 
-## Lpfö 18 (förskolan has no centralt innehåll; `curriculum.json` is `[]`)
-
-- motorik, koordinationsförmåga och kroppsuppfattning, och förståelse för hur viktigt det är att värna
-  om sin hälsa och sitt välbefinnande – body parts, movements, what the body needs;
-- förmåga att urskilja, utforska och samtala om naturvetenskap – the five senses;
-- ett nyanserat talspråk, ordförråd och begrepp – the words for body parts and senses.
-
 ## Play data
 
 Through Skolappar's snippet (`window.skolappar?.event`): `round_start`, `level` (Var är: 1–2,
@@ -40,3 +60,13 @@ the first try, `sound_off`. Progress (level and rounds per game, sound on/off) i
 
 Kotten: the official pictures from skolappar.org/kotten (`bilder/kotten/`). The child figure is drawn
 in `figure.js`. The other pictures in `bilder/` are from Shipholm's `draw`.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
